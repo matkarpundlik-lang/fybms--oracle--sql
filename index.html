@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oracle Database &amp; SQL | Pundlik Matkar</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf7ed;color:#272524;font:1.05rem/1.6 system-ui,sans-serif}
+main,header,footer{max-width:58rem;margin:auto;padding:1.4rem clamp(1.2rem,5vw,4rem)}
+header,footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-bottom:2px solid #81352e}
+header strong{color:#762b25} h1,h2,h3{font-family:Georgia,serif;line-height:1.1}h1{font-size:clamp(3rem,9vw,6rem);letter-spacing:-.045em;margin:.4em 0;color:#762b25}
+h2{color:#263953;font-size:1.8rem;margin-top:2rem}h3{font-size:1.25rem;margin:0}
+ol{list-style:none;counter-reset:topic;padding:0}li{counter-increment:topic;display:grid;grid-template-columns:2.5rem 1fr;gap:.6rem;padding:1.1rem 0;border-top:1px solid #cfc7b4}li:before{content:counter(topic,decimal-leading-zero);font:1.15rem Georgia,serif;color:#81352e}li p{margin:.4rem 0 0}pre{border-radius:.4rem;padding:1rem;background:#252e38;color:#fff;overflow-x:auto;font-size:.94rem}footer{border-top:2px solid #81352e;border-bottom:0;color:#44583f}
+</style></head>
+<body><header><strong>Pundlik Matkar</strong><span>FYBMS · Course notes</span></header>
+<main><h1>Oracle Database<br>&amp; SQL</h1>
+<p>How does a shop turn hundreds of bills into one daily sales figure? It records each sale in a database and uses SQL to find the total.</p>
+<h2>About me</h2><p>I’m Pundlik Matkar, a first-year Bachelor of Management Studies student. On this page I explore how managers can use business data to answer everyday questions.</p>
+<h2>About the course</h2><p>Oracle Database stores related records in tables. Structured Query Language (SQL) lets us add records, make corrections and ask questions about the data.</p>
+<h2>Key topics</h2><ol>
+<li><div><h3>Relational databases</h3><p>In a sales table, each row represents one sale. Columns describe it, such as its date and amount. A primary key identifies each sale, while a foreign key can link it to a customer.</p></div></li>
+<li><div><h3>SQL commands</h3><p>SELECT reads records, INSERT adds them, UPDATE changes them and DELETE removes them.</p></div></li>
+<li><div><h3>Normalization</h3><p>Keeping customer details in a separate table means a change of address only needs one update, even if the customer has placed many orders.</p></div></li>
+<li><div><h3>Joins and functions</h3><p>A join connects sales with customer records. COUNT tells us how many sales we made, SUM gives their total value and AVG gives the average sale amount.</p></div></li>
+<li><div><h3>Oracle Cloud basics</h3><p>A business can run its database on cloud infrastructure and give its finance or sales teams access to the records they need.</p></div></li></ol>
+<h2>From records to a decision</h2><p>Suppose each row in a shop’s sales table contains a sale date and an amount in rupees. A manager can use this query to compare daily revenue.</p>
+<pre><code>SELECT TRUNC(sale_date) AS sale_day,
+       SUM(amount) AS revenue
+FROM sales
+GROUP BY TRUNC(sale_date)
+ORDER BY sale_day;</code></pre>
+<p>If Tuesday has sales of ₹500, ₹750 and ₹250, its total is <strong>₹1,500</strong>. Comparing totals across days helps the manager spot slower periods and decide when to try a promotion.</p></main>
+<footer><strong>Created by Pundlik Matkar</strong><span>FYBMS</span></footer></body></html>
